@@ -3,8 +3,15 @@ import 'package:flutter/material.dart';
 class InputField extends StatelessWidget {
   final String label;
   final String content;
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
 
-  InputField({this.label, this.content});
+  InputField({
+    required this.label,
+    required this.content,
+    this.controller,
+    this.validator,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +32,9 @@ class InputField extends StatelessWidget {
             Container(
               width: MediaQuery.of(context).size.width / 3.7,
               color: Colors.blue[50],
-              child: TextField(
+              child: TextFormField(
+                controller: controller,
+                validator: validator,
                 style: TextStyle(
                   fontSize: 15.0,
                 ),
@@ -33,18 +42,33 @@ class InputField extends StatelessWidget {
                   contentPadding: EdgeInsets.all(10.0),
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
-                      color: Colors.blue[50],
+                      color: Colors.blue[50]!,
                     ),
                     borderRadius: BorderRadius.circular(5.0),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderSide: BorderSide(
-                      color: Colors.blue[50],
+                      color: Colors.blue[50]!,
+                    ),
+                    borderRadius: BorderRadius.circular(5.0),
+                  ),
+                  errorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Colors.red,
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(5.0),
+                  ),
+                  focusedErrorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Colors.red,
+                      width: 2.0,
                     ),
                     borderRadius: BorderRadius.circular(5.0),
                   ),
                   hintText: "$content",
                   fillColor: Colors.blue[50],
+                  errorStyle: TextStyle(fontSize: 12.0),
                 ),
               ),
             ),

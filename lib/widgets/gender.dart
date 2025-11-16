@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 
 class Gender extends StatelessWidget {
+  final String selectedGender;
+  final Function(String) onGenderChanged;
+
+  Gender({
+    required this.selectedGender,
+    required this.onGenderChanged,
+  });
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -17,9 +25,19 @@ class Gender extends StatelessWidget {
             SizedBox(
               width: 40.0,
             ),
-            CircleAvatar(
-              backgroundColor: Colors.blue[50],
-              child: Icon(Icons.face, color: Colors.grey),
+            GestureDetector(
+              onTap: () => onGenderChanged('Male'),
+              child: CircleAvatar(
+                backgroundColor: selectedGender == 'Male'
+                  ? Colors.blue
+                  : Colors.blue[50],
+                child: Icon(
+                  Icons.face,
+                  color: selectedGender == 'Male'
+                    ? Colors.white
+                    : Colors.grey,
+                ),
+              ),
             ),
             SizedBox(
               width: 30.0,
@@ -29,13 +47,25 @@ class Gender extends StatelessWidget {
               child: Text(
                 "Male",
                 textAlign: TextAlign.left,
+                style: TextStyle(
+                  fontWeight: selectedGender == 'Male'
+                    ? FontWeight.bold
+                    : FontWeight.normal,
+                ),
               ),
             ),
-            CircleAvatar(
-              backgroundColor: Colors.blue[50],
-              child: Icon(
-                Icons.face,
-                color: Colors.grey,
+            GestureDetector(
+              onTap: () => onGenderChanged('Female'),
+              child: CircleAvatar(
+                backgroundColor: selectedGender == 'Female'
+                  ? Colors.blue
+                  : Colors.blue[50],
+                child: Icon(
+                  Icons.face,
+                  color: selectedGender == 'Female'
+                    ? Colors.white
+                    : Colors.grey,
+                ),
               ),
             ),
             SizedBox(
@@ -46,6 +76,11 @@ class Gender extends StatelessWidget {
               child: Text(
                 "Female",
                 textAlign: TextAlign.left,
+                style: TextStyle(
+                  fontWeight: selectedGender == 'Female'
+                    ? FontWeight.bold
+                    : FontWeight.normal,
+                ),
               ),
             ),
           ],
